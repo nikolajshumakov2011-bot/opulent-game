@@ -1,10 +1,23 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 
-// Если открыто внутри Telegram — растянем на весь экран
 if (window.Telegram && window.Telegram.WebApp) {
-  window.Telegram.WebApp.expand();
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    if (tg.requestFullscreen) {
+        try { tg.requestFullscreen(); } catch (e) {}
+    }
+
+    window.addEventListener('pointerdown', () => {
+        if (tg.requestFullscreen && !tg.isFullscreen) {
+            try { tg.requestFullscreen(); } catch (e) {}
+        }
+    }, { once: true });
 }
+
+
 
 // 1. Сцена и рендерер
 const scene = new THREE.Scene();
