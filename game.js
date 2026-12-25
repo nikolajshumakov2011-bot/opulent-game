@@ -6,6 +6,11 @@ if (window.Telegram && window.Telegram.WebApp) {
     tg.ready();
     tg.expand();
 
+    // Красим шапку и фон Telegram в цвет неба игры
+    try { tg.setHeaderColor('#87CEEB'); } catch (e) {}
+    try { tg.setBackgroundColor('#87CEEB'); } catch (e) {}
+
+    // Полный экран, если клиент умеет (телефон)
     if (tg.requestFullscreen) {
         try { tg.requestFullscreen(); } catch (e) {}
     }
